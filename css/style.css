@@ -432,22 +432,16 @@ body { font-synthesis: none; }
 .footer__col a.footer__insta:hover { background: var(--color-accent); transform: translateY(-2px); }
 .footer__insta:hover svg { stroke: var(--color-dark); }
 
-/* Карточки «Почему мы» — квадратные */
-.why li { aspect-ratio: 1 / 1; justify-content: center; }
-@media (max-width: 860px) { .why { grid-template-columns: repeat(2, 1fr); } }
+/* Компактные карточки преимуществ */
+.why { max-width: 960px; margin-inline: auto; align-items: start; }
+.why li { min-width: 0; padding: 16px 16px 16px 20px; overflow-wrap: break-word; }
+.why li b { font-size: 22px; }
+.why li span { font-size: 16px; line-height: 1.4; }
+@media (max-width: 860px) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
-  .why { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .why li { padding: 16px 14px 16px 18px; }
+  .why { gap: 12px; }
+  .why li { padding: 12px 10px 12px 14px; }
   .why li b { font-size: 18px; }
-  .why li span { font-size: 14px; line-height: 1.4; }
-}
-@media (max-width: 600px) {
-  .why li { overflow: visible; overflow-wrap: break-word; }
-  .why li::before { border-radius: var(--radius) 0 0 var(--radius); }
+  .why li span { font-size: 14px; }
 }
 @media (max-width: 359px) { .why { grid-template-columns: 1fr; } }
-@media (min-width: 861px) {
-  .why li { padding: 36px 36px 36px 42px; gap: 10px; }
-  .why li b { font-size: 30px; }
-  .why li span { font-size: 19px; line-height: 1.5; }
-}
