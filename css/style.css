@@ -1,6 +1,7 @@
 :root {
   --color-accent: #688EB1;
   --color-accent-soft: #B9CDE0;
+  --button-pearl: linear-gradient(115deg, #809fbc 0%, #a9c5de 31%, #d8e8f4 47%, #b4cde2 62%, #829fbb 100%);
   --color-dark: #111111;
   --color-light: #FFFFFF;
   --color-muted: #cfd6db;
@@ -41,7 +42,7 @@ p { margin: 0 0 1em; }
   font: 400 16px/1.2 var(--font-head); text-decoration: none; cursor: pointer;
   transition: background .2s, color .2s, border-color .2s, transform .2s; white-space: nowrap;
 }
-.btn--accent { background: var(--color-accent); color: var(--color-dark); }
+.btn--accent { background: var(--button-pearl); color: var(--color-dark); }
 .btn--accent:hover { background: var(--color-dark); color: #fff; }
 .btn--ghost { border-color: var(--color-dark); color: var(--color-dark); background: transparent; }
 .btn--ghost:hover { background: var(--color-dark); color: #fff; }
@@ -109,7 +110,7 @@ p { margin: 0 0 1em; }
 .section--photo .loading { color: #fff; }
 .section--photo .tab { background: rgba(10,14,18,.45); border-color: rgba(255,255,255,.45); color: #fff; }
 .section--photo .tab:hover { border-color: var(--color-accent); }
-.section--photo .tab[aria-selected="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-dark); }
+.section--photo .tab[aria-selected="true"] { background: var(--button-pearl); border-color: transparent; color: var(--color-dark); }
 .section--photo .center .btn--accent:hover { background: #fff; color: var(--color-dark); }
 @media (max-width: 600px) { .tabs { margin-inline: -16px; padding-inline: 16px; } }
 
@@ -136,7 +137,7 @@ p { margin: 0 0 1em; }
 .masters { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 2px 18px; scrollbar-width: thin; scrollbar-color: #5d666e transparent; -webkit-overflow-scrolling: touch; }
 .masters .master { flex: 0 0 calc((100% - 66px) / 4); scroll-snap-align: start; }
 .slider__btn { position: absolute; top: 38%; z-index: 2; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #5d666e; background: var(--color-dark); color: #fff; cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: opacity .2s, background .2s; }
-.slider__btn:hover { background: var(--color-accent); color: var(--color-dark); }
+.slider__btn:hover { background: var(--button-pearl); color: var(--color-dark); }
 .slider__btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .slider__btn--prev { left: -18px; }
 .slider__btn--next { right: -18px; }
@@ -315,7 +316,7 @@ p { margin: 0 0 1em; }
 .reviews p { margin: 0; font-size: 16px; font-weight: 600; color: var(--color-text); }
 .reviews__stars { font-size: 18px; letter-spacing: .1em; color: #d99a12; }
 .reviews .btn { padding: 10px 22px; font-size: 14px; }
-.btn--glow { box-shadow: 0 0 0 4px rgba(104,142,177,.3), 0 6px 16px rgba(43,69,96,.4); }
+.btn--glow { box-shadow: 0 0 0 4px rgba(169,197,222,.28), 0 6px 16px rgba(43,69,96,.4); }
 
 /* Общий фон с ножницами */
 :root {
@@ -370,7 +371,7 @@ p { margin: 0 0 1em; }
 .contacts__list a:hover { -webkit-text-fill-color: var(--color-accent); text-decoration: none; }
 .contacts__list .k { color: #B9CDE0; }
 .contacts__list li { border-bottom-color: rgba(255,255,255,.3); }
-.section--insta .btn--dark { background: var(--color-accent); color: var(--color-dark); }
+.section--insta .btn--dark { background: var(--button-pearl); color: var(--color-dark); }
 .section--insta .btn--dark:hover { background: #fff; }
 .reviews__stars { text-shadow: 0 1px 4px rgba(0,0,0,.5); color: #e8a923; }
 .why li, .master { color: var(--color-text); }
@@ -437,19 +438,18 @@ body { font-synthesis: none; }
 @media (max-width: 600px) {
   .panel.is-collapsed .panel__body { max-height: 280px; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
   .panel__toggle { display: block; margin: 14px auto 0; padding: 12px 26px; border-radius: 999px; border: 2px solid var(--metal-solid); background: rgba(10,14,18,.45); color: var(--metal-solid); font: 400 15px var(--font-head); letter-spacing: .04em; cursor: pointer; }
-  .panel__toggle:hover, .panel__toggle:focus-visible { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-dark); }
+  .panel__toggle:hover, .panel__toggle:focus-visible { background: var(--button-pearl); border-color: transparent; color: var(--color-dark); }
 }
 
 /* Кнопка «Наверх» */
 .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 55; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #5d666e; background: var(--metal); display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.4); transition: transform .2s, background .2s; }
 .to-top svg { width: 26px; height: 26px; fill: none; stroke: var(--color-dark); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.to-top:hover { transform: translateY(-3px); background: var(--color-accent); }
+.to-top:hover { transform: translateY(-3px); background: var(--button-pearl); }
 @media (max-width: 600px) { .to-top { right: 14px; bottom: 86px; width: 46px; height: 46px; } }
 
 /* Нижняя панель на телефоне — прозрачная, стеклянная */
 @media (max-width: 600px) {
   .dock { background: rgba(10,14,18,.28); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-  .dock .btn--accent { background: rgba(104,142,177,.88); }
   .dock__icon { background: rgba(10,14,18,.6); }
 }
 
@@ -466,7 +466,7 @@ body { font-synthesis: none; }
 /* Instagram в подвале — круглый значок вместо ника */
 .footer__col a.footer__insta { align-self: flex-start; margin-top: 10px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(10,14,18,.7); -webkit-background-clip: border-box; background-clip: border-box; border: 1px solid rgba(255,255,255,.4); filter: none; transition: background .2s, transform .2s; }
 .footer__insta svg { width: 26px; height: 26px; fill: none; stroke: var(--metal-solid); stroke-width: 2; }
-.footer__col a.footer__insta:hover { background: var(--color-accent); transform: translateY(-2px); }
+.footer__col a.footer__insta:hover { background: var(--button-pearl); transform: translateY(-2px); }
 .footer__insta:hover svg { stroke: var(--color-dark); }
 
 /* Компактные карточки преимуществ */
