@@ -99,7 +99,7 @@ p { margin: 0 0 1em; }
 
 /* Прайс на фоне фото */
 .section--photo {
-  --price-photo: linear-gradient(rgba(10,14,18,.5), rgba(10,14,18,.68)), url("../img/salon/bg-services.jpg");
+  --price-photo: linear-gradient(rgba(23,39,57,.72), rgba(13,23,36,.76)), url("../img/salon/bg-price-flowers.jpg");
   background: var(--price-photo) center 42% / cover no-repeat;
   color: #fff;
 }
@@ -292,9 +292,6 @@ p { margin: 0 0 1em; }
 }
 .header .nav a, .header__phone,
 .hero h1, .lead, .hours span, .hero .btn--ghost,
-.section--photo h2, .section--photo .section__lead,
-.section--photo .panel h3, .section--photo .row__name, .section--photo .row__price,
-.section--photo .row__note, .section--photo .row__time, .section--photo .loading,
 .cert h2, .cert p,
 .footer__col > span, .footer__col a, .footer__copy {
   background: var(--metal-text);
