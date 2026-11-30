@@ -294,8 +294,9 @@ p { margin: 0 0 1em; }
 .section--cert { padding: 90px 0; }
 .section--cert .cert h2, .section--cert .cert p { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #14202c; -webkit-text-fill-color: #14202c; filter: none; }
 .section--cert .cert p { font-weight: 600; }
-.section--cert .btn--accent { background: var(--color-dark); color: #fff; }
-.section--cert .btn--accent:hover { background: #fff; color: var(--color-dark); }
+.section--cert .btn--accent { background: transparent; border-color: #14202c; color: #14202c; }
+.section--cert .btn--accent:hover { background: rgba(255,255,255,.22); }
+.section--cert .btn--accent:focus-visible { outline-color: #14202c; }
 
 /* Фон подарочных сертификатов */
 .flowers {
