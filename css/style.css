@@ -290,8 +290,18 @@ p { margin: 0 0 1em; }
 .section--cert .btn--accent { background: var(--color-dark); color: #fff; }
 .section--cert .btn--accent:hover { background: #fff; color: var(--color-dark); }
 
-/* Один общий фон с цветами на сертификаты и отзывы */
-.flowers { background: linear-gradient(rgba(104,142,177,.8), rgba(104,142,177,.8)), url("../img/salon/bg-certificates.jpg") center 80% / cover no-repeat, #688EB1; }
+/* Цветочный фон подарочных сертификатов */
+.flowers {
+  --certificate-photo: url("../img/salon/bg-price-flowers.jpg");
+  background: linear-gradient(100deg, rgba(176,198,221,.79) 0%, rgba(176,198,221,.73) 55%, rgba(104,142,177,.32) 100%),
+    var(--certificate-photo) center 28% / cover no-repeat, var(--color-accent);
+}
+@media (max-width: 760px) {
+  .flowers {
+    background: linear-gradient(rgba(176,198,221,.74), rgba(176,198,221,.74)),
+      var(--certificate-photo) center 38% / cover no-repeat, var(--color-accent);
+  }
+}
 
 /* Компактный блок отзывов под мастерами */
 .reviews { display: flex; align-items: center; justify-content: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 24px; text-align: center; }
