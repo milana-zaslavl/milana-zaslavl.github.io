@@ -294,12 +294,12 @@ p { margin: 0 0 1em; }
 .flowers {
   --certificate-photo: url("../img/salon/bg-price-flowers.jpg");
   background: linear-gradient(100deg, rgba(176,198,221,.79) 0%, rgba(176,198,221,.73) 55%, rgba(104,142,177,.32) 100%),
-    var(--certificate-photo) center 28% / cover no-repeat, var(--color-accent);
+    var(--certificate-photo) left 18% / cover no-repeat, var(--color-accent);
 }
 @media (max-width: 760px) {
   .flowers {
     background: linear-gradient(rgba(176,198,221,.74), rgba(176,198,221,.74)),
-      var(--certificate-photo) center 38% / cover no-repeat, var(--color-accent);
+      var(--certificate-photo) left 14% / 178% auto no-repeat, var(--color-accent);
   }
 }
 
