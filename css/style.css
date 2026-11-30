@@ -347,14 +347,30 @@ p { margin: 0 0 1em; }
 /* На сенсорных устройствах фиксируем сам слой, поскольку мобильный Safari не поддерживает fixed для фоновых картинок. */
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
   #main { isolation: isolate; }
-  #main::before {
+  #main::before, #main::after {
     content: "";
     position: fixed;
-    inset: 0;
-    min-height: 100lvh;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 60% 25% / cover no-repeat, var(--color-dark);
+  }
+  #main::before {
+    inset: -24px;
+    min-height: calc(100lvh + 48px);
+    background: linear-gradient(rgba(10,14,18,.8), rgba(10,14,18,.8)), var(--scissors) 60% 25% / cover no-repeat, var(--color-dark);
+    filter: blur(20px);
+  }
+  /* В узком кадре показываем ножницы целиком, плавно соединяя фото с размытым фоном. */
+  #main::after {
+    inset-inline: 0;
+    top: 51%;
+    top: 51lvh;
+    height: calc(122vw * 640 / 853);
+    height: calc(max(100vw, min(122vw, 112lvh)) * 640 / 853);
+    transform: translateY(-50%);
+    background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 72% center / 122vw auto no-repeat;
+    background-size: auto, max(100vw, min(122vw, 112lvh)) auto;
+    -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent);
+    mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent);
   }
   #main :is(.hero, .section--muted, .section--insta) { background: transparent; }
   #main .hero::after { content: none; }
