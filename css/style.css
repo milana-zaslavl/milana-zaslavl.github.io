@@ -97,37 +97,7 @@ p { margin: 0 0 1em; }
 .why b { font: 400 22px var(--font-head); }
 .why span { color: var(--color-text-2); }
 
-/* Прайс на фоне фото */
-.section--photo {
-  --price-photo: linear-gradient(rgba(23,39,57,.72), rgba(13,23,36,.76)), url("../img/salon/bg-price-flowers.jpg");
-  background: var(--price-photo) center 42% / cover no-repeat;
-  color: #fff;
-}
-.price-backdrop { display: none; }
-@media (max-width: 760px) {
-  .section--photo {
-    position: relative;
-    isolation: isolate;
-    background: var(--color-dark);
-  }
-  .price-backdrop {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    clip-path: inset(0);
-    pointer-events: none;
-  }
-  .price-backdrop::before {
-    content: "";
-    display: block;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100lvh;
-    background: var(--price-photo) center 42% / cover no-repeat;
-  }
-}
+/* Прайс */
 .section--photo h2 { color: #fff; }
 .section--photo .section__lead { color: #e3e9ed; }
 .price-panel { background: none; padding: 0; border: 0; box-shadow: none; }
@@ -336,7 +306,7 @@ p { margin: 0 0 1em; }
   --scissors-shade: rgba(10,14,18,.62);
 }
 .hero { background: var(--color-dark) var(--scissors) 60% 25% / cover fixed; }
-.section--muted, .section--insta {
+.section--muted, .section--insta, .section--photo {
   background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 60% 25% / cover fixed;
   color: #fff;
 }
@@ -369,7 +339,7 @@ p { margin: 0 0 1em; }
     -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent);
     mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent);
   }
-  #main :is(.hero, .section--muted, .section--insta) { background: transparent; }
+  #main :is(.hero, .section--muted, .section--insta, .section--photo) { background: transparent; }
   #main .hero::after { content: none; }
 }
 
