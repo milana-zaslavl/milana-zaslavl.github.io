@@ -1,11 +1,6 @@
 :root {
-  --color-accent: #70A0AB;
-  --color-accent-rgb: 112 160 171;
-  --color-accent-soft: #BDD8DD;
-  --color-accent-soft-rgb: 189 216 221;
-  --color-accent-pale: #AED1D6;
-  --color-accent-dark: #2C5056;
-  --color-accent-dark-rgb: 44 80 86;
+  --color-accent: #688EB1;
+  --color-accent-soft: #B9CDE0;
   --color-dark: #111111;
   --color-light: #FFFFFF;
   --color-muted: #cfd6db;
@@ -59,7 +54,6 @@ p { margin: 0 0 1em; }
 .header.menu-open { background: rgba(10,14,18,.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .header__row { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 30px; padding: 14px 0 12px; }
 .header__logo { flex: 0 0 100%; display: flex; justify-content: center; }
-.header__logo img, .footer__row > img { filter: hue-rotate(-12deg); }
 .header__logo img { height: 112px; width: auto; transition: height .3s; }
 .nav { display: flex; gap: 34px; }
 .header .nav a, .header__phone { text-shadow: 0 1px 8px rgba(0,0,0,.5); }
@@ -140,7 +134,7 @@ p { margin: 0 0 1em; }
 .section--photo { --color-line: rgba(255,255,255,.35); }
 .section--photo .panel h3, .section--photo .row__name, .section--photo .row__price { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .section--photo .row__note, .section--photo .row__time { color: #dbe3e8; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
-.section--photo .group__title { color: var(--color-accent-soft); border-bottom-color: rgb(var(--color-accent-soft-rgb) / .6); }
+.section--photo .group__title { color: var(--color-accent-soft); border-bottom-color: rgba(185,205,224,.6); }
 .section--photo .panel__note { background: rgba(10,14,18,.55); color: #fff; border-left-color: var(--color-accent); }
 .section--photo .loading { color: #fff; }
 .section--photo .tab { background: rgba(10,14,18,.45); border-color: rgba(255,255,255,.45); color: #fff; }
@@ -157,7 +151,7 @@ p { margin: 0 0 1em; }
 .panel[hidden] { display: none; }
 .panel h3 { font-size: 24px; margin-bottom: 18px; font-weight: 600; }
 .group { margin-bottom: 30px; }
-.group__title { font: 400 14px var(--font-head); text-transform: uppercase; letter-spacing: .12em; color: var(--color-accent-dark); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--color-accent-soft); }
+.group__title { font: 400 14px var(--font-head); text-transform: uppercase; letter-spacing: .12em; color: #2B4560; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--color-accent-soft); }
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 22px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
 .row__name { font-weight: 600; }
@@ -180,11 +174,11 @@ p { margin: 0 0 1em; }
 .master { background: var(--metal); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--color-line); display: flex; flex-direction: column; }
 .master__photo { aspect-ratio: 4 / 5; background: var(--color-accent-soft); overflow: hidden; }
 .master__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.master__photo--empty { display: grid; place-items: center; background: linear-gradient(135deg, var(--color-accent-soft), #e1eeed); font: 400 72px var(--font-head); color: var(--color-dark); }
+.master__photo--empty { display: grid; place-items: center; background: linear-gradient(135deg, var(--color-accent-soft), #dbe6f0); font: 400 72px var(--font-head); color: var(--color-dark); }
 .master__body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .master h3 { font-size: 19px; font-weight: 700; }
 .master__role { color: var(--color-text-2); font-size: 16px; line-height: 1.4; }
-.master__exp { font: 400 13px var(--font-head); text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent-dark); }
+.master__exp { font: 400 13px var(--font-head); text-transform: uppercase; letter-spacing: .08em; color: #2B4560; }
 .master__note { font-size: 15px; color: var(--color-text); }
 .master .btn { margin-top: auto; padding: 10px 18px; font-size: 14px; align-self: flex-start; }
 .master__body > .master__note + .btn, .master__body > .master__exp + .btn { margin-top: 14px; }
@@ -220,7 +214,7 @@ p { margin: 0 0 1em; }
 .contacts { display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px; margin-top: 28px; align-items: stretch; }
 .contacts__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .contacts__list li { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
-.contacts__list .k { font: 400 13px var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--color-accent-dark); }
+.contacts__list .k { font: 400 13px var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: #2B4560; }
 .contacts__list a { text-decoration: none; font-weight: 700; }
 .contacts__list a:hover { text-decoration: underline; }
 .map { border-radius: var(--radius); overflow: hidden; min-height: 360px; background: #1b2227; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
@@ -330,14 +324,14 @@ p { margin: 0 0 1em; }
 .section--cert .btn--accent:hover { background: #fff; color: var(--color-dark); }
 
 /* Один общий фон с цветами на сертификаты и отзывы */
-.flowers { background: linear-gradient(rgb(var(--color-accent-rgb) / .8), rgb(var(--color-accent-rgb) / .8)), url("../img/salon/bg-certificates.jpg") center 80% / cover no-repeat, var(--color-accent); }
+.flowers { background: linear-gradient(rgba(104,142,177,.8), rgba(104,142,177,.8)), url("../img/salon/bg-certificates.jpg") center 80% / cover no-repeat, #688EB1; }
 
 /* Компактный блок отзывов под мастерами */
 .reviews { display: flex; align-items: center; justify-content: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 24px; text-align: center; }
 .reviews p { margin: 0; font-size: 16px; font-weight: 600; color: var(--color-text); }
 .reviews__stars { font-size: 18px; letter-spacing: .1em; color: #d99a12; }
 .reviews .btn { padding: 10px 22px; font-size: 14px; }
-.btn--glow { box-shadow: 0 0 0 4px rgb(var(--color-accent-rgb) / .3), 0 6px 16px rgb(var(--color-accent-dark-rgb) / .4); }
+.btn--glow { box-shadow: 0 0 0 4px rgba(104,142,177,.3), 0 6px 16px rgba(43,69,96,.4); }
 
 /* Общий фон с ножницами */
 :root {
@@ -390,7 +384,7 @@ p { margin: 0 0 1em; }
   filter: drop-shadow(0 1px 4px rgba(0,0,0,.6));
 }
 .contacts__list a:hover { -webkit-text-fill-color: var(--color-accent); text-decoration: none; }
-.contacts__list .k { color: var(--color-accent-soft); }
+.contacts__list .k { color: #B9CDE0; }
 .contacts__list li { border-bottom-color: rgba(255,255,255,.3); }
 .section--insta .btn--dark { background: var(--color-accent); color: var(--color-dark); }
 .section--insta .btn--dark:hover { background: #fff; }
@@ -435,7 +429,7 @@ p { margin: 0 0 1em; }
 h1, h2, h3, .btn, .tab, .nav a, .why b, .master h3, .reviews__score, .header__phone, .row__price, .insta__handle, .master__exp, .eyebrow, .group__title, .contacts__list .k, .hero__badge strong { font-weight: 400; }
 body { font-synthesis: none; }
 .btn { letter-spacing: .03em; }
-.hero h1 span { -webkit-text-fill-color: var(--color-accent-pale); color: var(--color-accent-pale); }
+.hero h1 span { -webkit-text-fill-color: #9fbfdc; color: #9fbfdc; }
 
 /* Карточки мастеров — прозрачные, стеклянные */
 .master { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; }
@@ -445,7 +439,7 @@ body { font-synthesis: none; }
   color: transparent; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 1px 4px rgba(0,0,0,.6));
 }
-.master__exp { color: var(--color-accent-soft); text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.master__exp { color: #B9CDE0; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
 
 /* Кнопка «Построить маршрут» на тёмном фоне — светлая */
 .section--muted .btn--ghost { border-color: var(--metal-solid); color: var(--metal-solid); text-shadow: 0 1px 4px rgba(0,0,0,.5); }
@@ -472,7 +466,7 @@ body { font-synthesis: none; }
 /* Нижняя панель на телефоне — прозрачная, стеклянная */
 @media (max-width: 600px) {
   .dock { background: rgba(10,14,18,.28); border: 1px solid rgba(255,255,255,.3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-  .dock .btn--accent { background: rgb(var(--color-accent-rgb) / .88); }
+  .dock .btn--accent { background: rgba(104,142,177,.88); }
   .dock__icon { background: rgba(10,14,18,.6); }
 }
 
