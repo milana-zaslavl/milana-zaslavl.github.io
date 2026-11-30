@@ -98,7 +98,36 @@ p { margin: 0 0 1em; }
 .why span { color: var(--color-text-2); }
 
 /* Прайс на фоне фото */
-.section--photo { background: linear-gradient(rgba(10,14,18,.5), rgba(10,14,18,.68)), url("../img/salon/bg-services.jpg") center 42% / cover no-repeat; color: #fff; }
+.section--photo {
+  --price-photo: linear-gradient(rgba(10,14,18,.5), rgba(10,14,18,.68)), url("../img/salon/bg-services.jpg");
+  background: var(--price-photo) center 42% / cover no-repeat;
+  color: #fff;
+}
+.price-backdrop { display: none; }
+@media (max-width: 760px) {
+  .section--photo {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-dark);
+  }
+  .price-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    clip-path: inset(0);
+    pointer-events: none;
+  }
+  .price-backdrop::before {
+    content: "";
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    background: var(--price-photo) center 42% / cover no-repeat;
+  }
+}
 .section--photo h2 { color: #fff; }
 .section--photo .section__lead { color: #e3e9ed; }
 .price-panel { background: none; padding: 0; border: 0; box-shadow: none; }
