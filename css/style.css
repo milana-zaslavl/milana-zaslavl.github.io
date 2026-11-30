@@ -364,11 +364,11 @@ p { margin: 0 0 1em; }
     inset-inline: 0;
     top: 51%;
     top: 51lvh;
-    height: calc(122vw * 640 / 853);
-    height: calc(max(100vw, min(122vw, 112lvh)) * 640 / 853);
+    height: calc(136vw * 640 / 853);
+    height: calc(max(100vw, min(136vw, 112lvh)) * 640 / 853);
     transform: translateY(-50%);
-    background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 72% center / 122vw auto no-repeat;
-    background-size: auto, max(100vw, min(122vw, 112lvh)) auto;
+    background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 72% center / 136vw auto no-repeat;
+    background-size: auto, max(100vw, min(136vw, 112lvh)) auto;
     -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent);
     mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent);
   }
