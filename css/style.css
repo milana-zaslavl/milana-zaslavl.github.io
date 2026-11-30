@@ -304,23 +304,33 @@ p { margin: 0 0 1em; }
 .reviews .btn { padding: 10px 22px; font-size: 14px; }
 .btn--glow { box-shadow: 0 0 0 4px rgba(104,142,177,.3), 0 6px 16px rgba(43,69,96,.4); }
 
-/* Фото с ножницами — один фиксированный фон: при прокрутке страница «скользит» поверх него */
-:root { --scissors: url("../img/salon/hero-scissors.jpg"); }
+/* Общий фон с ножницами */
+:root {
+  --scissors: url("../img/salon/hero-scissors.jpg");
+  --scissors-shade: rgba(10,14,18,.62);
+}
 .hero { background: var(--color-dark) var(--scissors) 60% 25% / cover fixed; }
-.section--muted { background: linear-gradient(rgba(208,215,220,.86), rgba(208,215,220,.86)), var(--scissors) 60% 25% / cover fixed; }
-@media (hover: none) and (pointer: coarse) {
-  /* на телефонах fixed работает рывками — там фон едет вместе со страницей */
-  .hero { background-attachment: scroll; }
-  .section--muted { background-attachment: scroll; }
+.section--muted, .section--insta {
+  background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 60% 25% / cover fixed;
+  color: #fff;
 }
 
-/* Блок Instagram — без цветного фона: тот же фиксированный фон с ножницами */
-.section--insta { background: linear-gradient(rgba(208,215,220,.86), rgba(208,215,220,.86)), var(--scissors) 60% 25% / cover fixed; color: var(--color-dark); }
-@media (hover: none) and (pointer: coarse) { .section--insta { background-attachment: scroll; } }
+/* На сенсорных устройствах фиксируем сам слой, поскольку мобильный Safari не поддерживает fixed для фоновых картинок. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #main { isolation: isolate; }
+  #main::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    min-height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(var(--scissors-shade), var(--scissors-shade)), var(--scissors) 60% 25% / cover no-repeat, var(--color-dark);
+  }
+  #main :is(.hero, .section--muted, .section--insta) { background: transparent; }
+  #main .hero::after { content: none; }
+}
 
-
-/* Без светлой вуали: фото с ножницами видно, текст — металлический */
-.section--muted, .section--insta { background: linear-gradient(rgba(10,14,18,.62), rgba(10,14,18,.62)), var(--scissors) 60% 25% / cover fixed; color: #fff; }
 .section--muted h2, .section--insta h2, .insta__handle, .reviews p,
 .contacts__list li > span:not(.k), .contacts__list a {
   background: var(--metal-text);
@@ -335,12 +345,11 @@ p { margin: 0 0 1em; }
 .section--insta .btn--dark:hover { background: #fff; }
 .insta__icon { box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
 .reviews__stars { text-shadow: 0 1px 4px rgba(0,0,0,.5); color: #e8a923; }
-@media (hover: none) and (pointer: coarse) { .section--muted, .section--insta { background-attachment: scroll; } }
 .why li, .master { color: var(--color-text); }
 .why li b, .master h3 { color: var(--color-dark); }
 
 /* Затемнение первого экрана = затемнению следующих разделов, чтобы между ними не было шва */
-.hero::after { background: rgba(10,14,18,.62); }
+.hero::after { background: var(--scissors-shade); }
 
 /* Блок «Что говорят наши гости» с рейтингом */
 .reviews__title { flex: 0 0 100%; font-size: 22px; margin: 0; background: var(--metal-text); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 4px rgba(0,0,0,.6)); }
