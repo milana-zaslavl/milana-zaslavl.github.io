@@ -292,14 +292,14 @@ p { margin: 0 0 1em; }
 
 /* Цветочный фон подарочных сертификатов */
 .flowers {
-  --certificate-photo: url("../img/salon/bg-price-flowers.jpg");
-  background: linear-gradient(100deg, rgba(176,198,221,.79) 0%, rgba(176,198,221,.73) 55%, rgba(104,142,177,.32) 100%),
-    var(--certificate-photo) left 18% / cover no-repeat, var(--color-accent);
+  --certificate-photo: url("../img/salon/bg-certificate-blue-bouquet.jpg");
+  background: linear-gradient(100deg, rgba(176,198,221,.74) 0%, rgba(176,198,221,.66) 47%, rgba(104,142,177,.23) 100%),
+    var(--certificate-photo) left 47% / max(155%, 63vh) auto no-repeat, var(--color-accent);
 }
 @media (max-width: 760px) {
   .flowers {
-    background: linear-gradient(rgba(176,198,221,.74), rgba(176,198,221,.74)),
-      var(--certificate-photo) left 14% / 178% auto no-repeat, var(--color-accent);
+    background: linear-gradient(rgba(176,198,221,.68), rgba(176,198,221,.62)),
+      var(--certificate-photo) left 43% / cover no-repeat, var(--color-accent);
   }
 }
 
